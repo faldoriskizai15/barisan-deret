@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Matriks</title>
+<meta name="claude:search" content="Web pembelajaran matriks berbahasa Indonesia: materi delapan bab, kuis tiap bab, demo perkalian baris kali kolom, dan kalkulator matriks untuk determinan, transpose, serta invers.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f8;--card:#fff;--ink:#14213d;--blue:#2447d8;--on:#fff;--hi:#ffd23f;--line:#c9d3e6;--ok:#137a4b;--no:#b3261e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101a30;--card:#18243f;--ink:#e8eefc;--blue:#93a9ff;--on:#101a30;--line:#34456b;--ok:#6fd6a4;--no:#ff9c93}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a30;--card:#18243f;--ink:#e8eefc;--blue:#93a9ff;--on:#101a30;--line:#34456b;--ok:#6fd6a4;--no:#ff9c93}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:0 0 8px}
+section,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;overflow-x:auto;margin:12px 0}
+.m{display:inline-grid;gap:4px;padding:6px 10px;border:3px solid var(--ink);border-top:0;border-bottom:0;border-radius:12px;vertical-align:middle}
+.m>*{min-width:42px;min-height:36px;text-align:center;padding:4px;font-variant-numeric:tabular-nums}
+.m .h{background:var(--hi);color:#14213d;border-radius:4px}
+.m input{width:52px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+select{font:inherit;background:var(--card);color:var(--ink);padding:6px}
+.q{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.q button{display:block;width:100%;text-align:left;margin-top:6px}
+.q button.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.q button.no{border-color:var(--no);color:var(--no)}
+footer{margin-top:28px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Belajar Matriks</h1>
+<p>Baca materinya, coba hitungannya, lalu uji dirimu lewat kuis di setiap bab.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Coba dulu: klik satu elemen hasil C = A × B</h3>
+<div class="row" id="demo"></div>
+<p id="why" aria-live="polite"></p>
+</div>
+
+<nav id="nav" aria-label="Bab"></nav>
+<section id="materi"></section>
+<section><h2 style="margin-top:0">Kuis bab ini</h2><div id="kuis"></div><p id="skor" aria-live="polite"></p></section>
+
+<section>
+<h2 style="margin-top:0">Kalkulator matriks</h2>
+<label>Ordo <select id="n"><option value="2">2×2</option><option value="3">3×3</option></select></label>
+<div class="row"><b>A</b><div class="m" id="A"></div><b>B</b><div class="m" id="B"></div></div>
+<div class="row" id="ops"></div>
+<div class="row" id="out" aria-live="polite"></div>
+</section>
+<footer>Faldo Riski Zai · Kelas TIFA1 · Mata Kuliah Matematika</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=x=>+x.toFixed(4)+'';
+const M=a=>`<span class="m" style="grid-template-columns:repeat(${a[0].length},auto)">${a.flat().map(v=>`<span>${typeof v=='number'?fmt(v):v}</span>`).join('')}</span>`;
+const R=(...x)=>`<div class="row">${x.join('')}</div>`;
+
+/* Setiap bab: judul, materi, kuis [soal, pilihan (pertama = benar), pembahasan] */
+const bab=[
+['Pengertian',
+`<p><b>Matriks</b> adalah susunan bilangan dalam baris dan kolom yang diapit kurung. <b>Ordo</b> matriks ditulis m×n (banyak baris × banyak kolom). <b>Elemen</b> a<sub>ij</sub> berada di baris ke-i kolom ke-j.</p>${R('A =',M([[2,5,1],[7,0,3]]))}<p>Ordo A adalah 2×3, dengan a<sub>12</sub> = 5 dan a<sub>21</sub> = 7. Dua matriks dikatakan <b>sama</b> jika ordonya sama dan elemen yang seletak bernilai sama.</p>`,
+[['Pada matriks A di atas, nilai a₂₃ adalah …',['3','1','0'],'Baris ke-2, kolom ke-3.'],
+['Banyak elemen matriks berordo 3×4 adalah …',['12','7','34'],'3 × 4 = 12.'],
+['Ordo matriks dengan 4 baris dan 2 kolom adalah …',['4×2','2×4','8×1'],'Baris disebut lebih dulu.']]],
+['Jenis-jenis',
+`<ul><li><b>Baris</b>: hanya satu baris. <b>Kolom</b>: hanya satu kolom.</li><li><b>Persegi</b>: banyak baris = banyak kolom.</li><li><b>Nol</b>: semua elemennya 0.</li><li><b>Diagonal</b>: persegi, elemen di luar diagonal utama 0.</li><li><b>Identitas (I)</b>: diagonal dengan elemen diagonal 1.</li><li><b>Segitiga atas/bawah</b>: elemen di bawah/atas diagonal utama 0.</li><li><b>Simetris</b>: A<sup>T</sup> = A.</li></ul>${R('I =',M([[1,0],[0,1]]),'Segitiga atas =',M([[2,4,1],[0,3,5],[0,0,6]]))}`,
+[['Matriks dengan banyak baris sama dengan banyak kolom disebut …',['Persegi','Baris','Nol'],'Itulah definisi matriks persegi.'],
+['Hasil A × I (ordo sesuai) adalah …',['A','I','Matriks nol'],'I berperan seperti angka 1.'],
+['Matriks dengan baris (3, 0) dan (0, 5) termasuk …',['Diagonal','Identitas','Nol'],'Elemen di luar diagonal utama 0.']]],
+['Jumlah & skalar',
+`<p>Penjumlahan dan pengurangan hanya bisa jika <b>ordonya sama</b>. Operasikan elemen yang seletak.</p>${R(M([[1,2],[3,4]]),'+',M([[5,6],[7,8]]),'=',M([[6,8],[10,12]]))}<p><b>Perkalian skalar</b>: setiap elemen dikalikan bilangan tersebut.</p>${R('3 ×',M([[2,-1],[0,4]]),'=',M([[6,-3],[0,12]]))}<p>Sifat: A + B = B + A, (A + B) + C = A + (B + C), dan k(A + B) = kA + kB.</p>`,
+[['Syarat dua matriks dapat dijumlahkan adalah …',['Ordonya sama','Keduanya persegi','Determinannya sama'],'Tiap elemen harus punya pasangan seletak.'],
+['Baris (4, 7) dikurangi baris (1, 9) hasilnya …',['(3, −2)','(3, 2)','(5, 16)'],'4−1 = 3 dan 7−9 = −2.'],
+['Hasil 2 × baris (3, −4) adalah …',['(6, −8)','(5, −2)','(6, −4)'],'Semua elemen dikali 2.']]],
+['Perkalian',
+`<p>A<sub>m×n</sub> × B<sub>n×p</sub> = C<sub>m×p</sub>. Banyak <b>kolom A</b> harus sama dengan banyak <b>baris B</b>. Elemen c<sub>ij</sub> adalah jumlah hasil kali baris ke-i A dengan kolom ke-j B.</p>${R(M([[1,2],[3,4]]),'×',M([[2,0],[1,2]]),'=',M([[4,4],[10,8]]))}<p>Umumnya AB ≠ BA. Yang berlaku: (AB)C = A(BC) dan A(B + C) = AB + AC.</p>`,
+[['Ordo hasil A₂ₓ₃ × B₃ₓ₄ adalah …',['2×4','3×3','4×2'],'Ambil angka luar: 2 dan 4.'],
+['Baris (2, 3) dikali kolom (4, 5) menghasilkan …',['23','14','120'],'2·4 + 3·5 = 23.'],
+['Pernyataan yang benar …',['Umumnya AB ≠ BA','Selalu AB = BA','AB selalu persegi'],'Perkalian matriks tidak komutatif.']]],
+['Transpose',
+`<p><b>Transpose</b> (A<sup>T</sup>) menukar baris menjadi kolom, sehingga ordo m×n menjadi n×m.</p>${R('A =',M([[1,2,3],[4,5,6]]),'A<sup>T</sup> =',M([[1,4],[2,5],[3,6]]))}<p>Sifat: (A<sup>T</sup>)<sup>T</sup> = A, (A + B)<sup>T</sup> = A<sup>T</sup> + B<sup>T</sup>, (kA)<sup>T</sup> = kA<sup>T</sup>, dan (AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup>.</p>`,
+[['Transpose matriks 2×5 berordo …',['5×2','2×5','10×1'],'Baris dan kolom bertukar.'],
+['(AB)ᵀ sama dengan …',['BᵀAᵀ','AᵀBᵀ','BA'],'Urutannya terbalik.'],
+['(Aᵀ)ᵀ sama dengan …',['A','Aᵀ','I'],'Ditukar dua kali kembali semula.']]],
+['Determinan',
+`<p>Determinan hanya ada pada matriks persegi. Untuk 2×2 dengan baris (a, b) dan (c, d): <b>det = ad − bc</b>.</p><p>Untuk 3×3 gunakan <b>aturan Sarrus</b>: jumlah hasil kali tiga diagonal ke kanan bawah dikurangi tiga diagonal ke kiri bawah.</p>${R('A =',M([[2,1,3],[0,4,1],[5,2,0]]))}<p>det A = (0 + 5 + 0) − (60 + 4 + 0) = <b>−59</b>. Jika det = 0, matriks disebut <b>singular</b>.</p>`,
+[['Determinan matriks baris (3, 2) dan (1, 4) adalah …',['10','14','5'],'3·4 − 2·1 = 10.'],
+['Matriks baris (2, 4) dan (1, x) singular jika x = …',['2','4','−2'],'2x − 4 = 0.'],
+['Determinan baris (1,2,3), (0,1,4), (5,6,0) adalah …',['1','−1','79'],'(0+40+0) − (15+24+0) = 1.']]],
+['Invers',
+`<p><b>Invers</b> A<sup>−1</sup> memenuhi A·A<sup>−1</sup> = I, dan hanya ada jika det A ≠ 0. Untuk 2×2: tukar a dan d, ubah tanda b dan c, lalu bagi dengan determinan.</p>${R('A =',M([[4,7],[2,6]]),'A<sup>−1</sup> = 1/10',M([[6,-7],[-2,4]]))}<p>Untuk 3×3: A<sup>−1</sup> = (1/det A) × adj A, dengan adj A adalah transpose matriks kofaktor. Kofaktor C<sub>ij</sub> = (−1)<sup>i+j</sup> M<sub>ij</sub>, dan M<sub>ij</sub> adalah determinan setelah baris i dan kolom j dihapus.</p>`,
+[['Matriks tidak punya invers jika …',['det = 0','det = 1','det negatif'],'Tidak bisa membagi dengan nol.'],
+['Invers baris (2, 1) dan (5, 3) memiliki baris …',['(3, −1) dan (−5, 2)','(2, −1) dan (−5, 3)','(3, 1) dan (5, 2)'],'det = 1, tukar diagonal dan ubah tanda lainnya.'],
+['A × A⁻¹ menghasilkan …',['I','A','Matriks nol'],'Definisi invers.']]],
+['Aplikasi SPL',
+`<p>Sistem persamaan linear dapat ditulis <b>AX = B</b>, sehingga <b>X = A<sup>−1</sup>B</b>.</p><p>Contoh: x + y = 5 dan 2x − y = 1.</p>${R(M([[1,1],[2,-1]]),M([['x'],['y']]),'=',M([[5],[1]]))}<p>det A = −3, sehingga:</p>${R('X = −1/3',M([[-1,-1],[-2,1]]),M([[5],[1]]),'=',M([[2],[3]]))}<p>Jadi x = 2 dan y = 3.</p>`,
+[['Bentuk penyelesaian AX = B adalah …',['X = A⁻¹B','X = BA⁻¹','X = AB'],'Kalikan A⁻¹ dari kiri.'],
+['Penyelesaian 2x + y = 5 dan x + 3y = 10 adalah …',['x = 1, y = 3','x = 3, y = 1','x = 2, y = 1'],'2+3 = 5 dan 1+9 = 10.'],
+['Determinan koefisien SPL tersebut adalah …',['5','7','1'],'2·3 − 1·1 = 5.']]]
+];
+
+let aktif=0;const jawab={};
+const acak=bab.map(b=>b[2].map(()=>[0,1,2].sort(()=>Math.random()-.5)));
+function tampil(){
+ const [t,isi,q]=bab[aktif];
+ $('nav').innerHTML=bab.map((b,i)=>`<button data-b="${i}" aria-pressed="${i==aktif}">${i+1}. ${b[0]}</button>`).join('');
+ $('materi').innerHTML=`<h2 style="margin-top:0">${t}</h2>${isi}`;
+ $('kuis').innerHTML=q.map(([s,o,p],i)=>{const j=jawab[aktif+'-'+i],d=j!=null;
+  return `<div class="q"><b>${i+1}. ${s}</b>${acak[aktif][i].map(k=>`<button data-q="${i}" data-k="${k}" ${d?'disabled':''} class="${d&&k==0?'ok':d&&k==j?'no':''}">${d&&k==0?'✓ ':d&&k==j?'✗ ':''}${o[k]}</button>`).join('')}${d?`<p>${j==0?'Benar.':'Belum tepat.'} ${p}</p>`:''}</div>`}).join('');
+ const v=Object.values(jawab);
+ $('skor').innerHTML=`<b>Skor total: ${v.filter(x=>x==0).length} benar dari ${v.length} dijawab (${bab.length*3} soal).</b> <button data-reset>Ulangi semua kuis</button>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.b){aktif=+d.b;tampil()}
+ if(d.q){jawab[aktif+'-'+d.q]=+d.k;tampil()}
+ if('reset'in d){for(const k in jawab)delete jawab[k];tampil()}
+ if(d.c){demo(+d.c)}
+ if(d.op)hitung(d.op)});
+
+const X=[[1,2],[3,4]],Y=[[5,6],[7,8]];
+function demo(c){const i=c>>1,j=c%2,g=(a,f)=>`<span class="m" style="grid-template-columns:1fr 1fr">${a.flat().map((v,k)=>`<span class="${f(k)?'h':''}">${v}</span>`).join('')}</span>`;
+ const Z=mul(X,Y).flat();
+ $('demo').innerHTML=g(X,k=>k>>1==i)+'×'+g(Y,k=>k%2==j)+'=<span class="m" style="grid-template-columns:1fr 1fr">'+Z.map((v,k)=>`<button data-c="${k}" aria-pressed="${k==c}">${v}</button>`).join('')+'</span>';
+ $('why').textContent=`Baris ${i+1} A × kolom ${j+1} B: (${X[i][0]}×${Y[0][j]}) + (${X[i][1]}×${Y[1][j]}) = ${Z[c]}`}
+
+function mul(a,b){return a.map(r=>b[0].map((_,j)=>r.reduce((s,v,k)=>s+v*b[k][j],0)))}
+const minor=(a,i,j)=>a.filter((_,r)=>r!=i).map(r=>r.filter((_,c)=>c!=j));
+const det=a=>a.length==1?a[0][0]:a[0].reduce((s,v,j)=>s+(-1)**j*v*det(minor(a,0,j)),0);
+const T=a=>a[0].map((_,j)=>a.map(r=>r[j]));
+function kisi(){const n=+$('n').value;['A','B'].forEach((id,m)=>{$(id).style.gridTemplateColumns=`repeat(${n},auto)`;$(id).innerHTML=Array.from({length:n*n},(_,k)=>`<input type="number" step="any" aria-label="${id} baris ${(k/n|0)+1} kolom ${k%n+1}" value="${m?k+1:(k%(n+1)?1:2)}">`).join('')});$('out').innerHTML=''}
+function ambil(id){const n=+$('n').value,v=[...$(id).children].map(x=>x.value===''?0:+x.value);return Array.from({length:n},(_,i)=>v.slice(i*n,i*n+n))}
+function hitung(op){const a=ambil('A'),b=ambil('B');let h;
+ if(op=='A+B')h=M(a.map((r,i)=>r.map((v,j)=>v+b[i][j])));
+ else if(op=='A−B')h=M(a.map((r,i)=>r.map((v,j)=>v-b[i][j])));
+ else if(op=='A×B')h=M(mul(a,b));
+ else if(op=='Transpose A')h=M(T(a));
+ else if(op=='Det A')h=fmt(det(a));
+ else{const d=det(a);h=Math.abs(d)<1e-9?'Tidak ada invers karena det A = 0.':M(T(a.map((r,i)=>r.map((_,j)=>(-1)**(i+j)*det(minor(a,i,j))/d))))}
+ $('out').innerHTML=`<b>${op} =</b> ${h}`}
+$('ops').innerHTML=['A+B','A−B','A×B','Transpose A','Det A','Invers A'].map(o=>`<button data-op="${o}">${o}</button>`).join('');
+$('n').onchange=kisi;
+kisi();demo(0);tampil();
+</script>
+</body>
+</html>

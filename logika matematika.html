@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Logika Matematika</title>
+<meta name="claude:search" content="Web belajar logika matematika berbahasa Indonesia. Berisi materi pernyataan, operator, tabel kebenaran, ekuivalensi, kuantor, dan penarikan kesimpulan, dengan simulasi saklar, pembuat tabel kebenaran, dan kuis tiap bab.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2fb;--card:#fff;--ink:#172047;--mute:#55608a;--line:#c8d1ee;--acc:#3446c8;--lamp:#ffc531;--ok:#0b7a53;--no:#b8293d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10152e;--card:#1a2145;--ink:#eef1ff;--mute:#a9b2da;--line:#333d70;--acc:#93a2ff;--ok:#54d6a4;--no:#ff8595}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10152e;--card:#1a2145;--ink:#eef1ff;--mute:#a9b2da;--line:#333d70;--acc:#93a2ff;--ok:#54d6a4;--no:#ff8595}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif}
+main,header,footer{max-width:760px;margin:auto;padding:16px}
+h1{font-size:2.1rem;line-height:1.15;margin:16px 0 4px;font-weight:800}
+h2{font-size:1.35rem;margin:0 0 8px}h3{font-size:1.05rem;margin:20px 0 6px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:8px 0;min-width:240px}
+th,td{border:1px solid var(--line);padding:4px 12px;text-align:center;white-space:nowrap}
+.ex{border-left:4px solid var(--lamp);padding-left:12px;color:var(--mute)}
+.lab{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#lamp{width:64px;height:64px;border-radius:50%;border:3px solid var(--line)}
+#lamp.on{background:var(--lamp);box-shadow:0 0 30px var(--lamp)}
+input{font:inherit;width:100%;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.no{border-color:var(--no);color:var(--no)}
+footer{color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Belajar Logika Matematika</h1>
+<div>Nyalakan saklar p dan q, lalu lihat kapan sebuah pernyataan bernilai benar.</div>
+</header>
+<main>
+<section aria-label="Simulasi saklar">
+<div class="lab"><button id="bp" aria-pressed="true"></button><button id="bq" aria-pressed="false"></button><div id="lamp" role="img"></div><b id="res" aria-live="polite"></b></div>
+<nav id="ops"></nav>
+</section>
+<nav id="tabs" aria-label="Bab"></nav>
+<div id="bab"></div>
+<section id="quiz"></section>
+<section>
+<h2>Pembuat tabel kebenaran</h2>
+<p>Gunakan huruf p, q, r dan tombol simbol.</p>
+<input id="ex" value="(p→q)∧¬q→¬p" aria-label="Ekspresi logika">
+<nav id="keys"></nav>
+<div id="out" class="scroll" aria-live="polite"></div>
+</section>
+</main>
+<footer>Mata kuliah Matematika. Faldo Riski Zai, kelas TIFA1.</footer>
+<script>
+const $=id=>document.getElementById(id),B=v=>v?'B':'S';
+const tbl=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const OPS=[['¬p','Negasi',(p,q)=>!p],['p∧q','Konjungsi',(p,q)=>p&&q],['p∨q','Disjungsi',(p,q)=>p||q],['p⊕q','Disjungsi eksklusif',(p,q)=>p!=q],['p→q','Implikasi',(p,q)=>!p||q],['p↔q','Biimplikasi',(p,q)=>p==q]];
+let P=true,Q=false,op=1;
+function lab(){
+const [s,n,f]=OPS[op],v=f(P,Q);
+for(const [id,k,x] of [['bp','p',P],['bq','q',Q]]){$(id).textContent=k+' = '+B(x);$(id).setAttribute('aria-pressed',x)}
+$('lamp').className=v?'on':'';$('lamp').ariaLabel=v?'Lampu menyala':'Lampu mati';
+$('res').textContent=`${n} ${s} bernilai ${v?'benar':'salah'}`;
+[...$('ops').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==op));
+}
+OPS.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{op=i;lab()};$('ops').append(b)});
+$('bp').onclick=()=>{P=!P;lab()};$('bq').onclick=()=>{Q=!Q;lab()};
+
+const rows=[[1,1],[1,0],[0,1],[0,0]];
+/* setiap soal: [pertanyaan, jawaban benar, pengecoh..., penjelasan] */
+const BAB=[
+['Pernyataan',`<p><b>Pernyataan (proposisi)</b> adalah kalimat yang bernilai benar (B) atau salah (S), tetapi tidak keduanya.</p>
+<p class="ex">“Medan ibu kota Sumatera Utara” (B). “7 adalah bilangan genap” (S).</p>
+<p>Kalimat perintah, tanya, dan seru <b>bukan</b> pernyataan.</p>
+<h3>Kalimat terbuka</h3><p>Kalimat yang memuat variabel sehingga nilai kebenarannya belum dapat ditentukan.</p><p class="ex">x + 3 = 8 menjadi benar jika x = 5. Maka {5} adalah himpunan penyelesaiannya.</p>
+<h3>Negasi (ingkaran)</h3><p>¬p membalik nilai kebenaran p. Ditulis juga ~p.</p><p class="ex">p: Hari ini hujan. ¬p: Hari ini tidak hujan.</p>`,
+[['Manakah yang merupakan pernyataan?','5 + 2 = 9','Tutup pintunya!','Siapa namamu?','x + 1 = 4','Nilainya dapat dipastikan, yaitu salah.'],['Negasi dari “4 > 2” adalah…','4 ≤ 2','4 < 2','4 ≥ 2','2 < 4','Lawan dari “lebih dari” adalah “kurang dari atau sama dengan”.'],['Jika p bernilai salah, maka ¬(¬p) bernilai…','Salah','Benar','Tidak tentu','Benar dan salah','Negasi ganda sama dengan p.']]],
+['Operator',`<p>Pernyataan majemuk dibentuk dengan kata hubung logika.</p>`+tbl(['Operator','Dibaca','Bernilai benar jika'],[['p∧q','p dan q','keduanya benar'],['p∨q','p atau q','minimal satu benar'],['p⊕q','p atau q, tidak keduanya','tepat satu benar'],['p→q','jika p maka q','selain p benar dan q salah'],['p↔q','p jika dan hanya jika q','nilai p dan q sama']])+`<h3>Tabel kebenaran dasar</h3>`+tbl(['p','q','p∧q','p∨q','p⊕q','p→q','p↔q'],rows.map(([p,q])=>[B(p),B(q),...OPS.slice(1).map(o=>B(o[2](!!p,!!q)))]))+`<p class="ex">“Jika hujan, maka jalan basah” hanya salah ketika hujan turun tetapi jalan tidak basah.</p>`,
+[['p benar, q salah. Nilai p∧q adalah…','Salah','Benar','Tidak tentu','Sama dengan p','Konjungsi butuh keduanya benar.'],['p→q bernilai salah hanya jika…','p benar, q salah','p salah, q benar','p salah, q salah','p benar, q benar','Janji dilanggar: syarat terpenuhi, akibat tidak.'],['p salah, q salah. Yang bernilai benar adalah…','p↔q','p∧q','p∨q','p⊕q','Biimplikasi benar bila nilainya sama.']]],
+['Tautologi & ekuivalensi',`<ul><li><b>Tautologi</b>: selalu benar, contoh p∨¬p.</li><li><b>Kontradiksi</b>: selalu salah, contoh p∧¬p.</li><li><b>Kontingensi</b>: bisa benar atau salah, contoh p→q.</li></ul><p>Dua pernyataan <b>ekuivalen</b> (≡) jika tabel kebenarannya sama.</p>`+tbl(['Hukum','Bentuk'],[['De Morgan','¬(p∧q) ≡ ¬p∨¬q'],['De Morgan','¬(p∨q) ≡ ¬p∧¬q'],['Implikasi','p→q ≡ ¬p∨q'],['Negasi implikasi','¬(p→q) ≡ p∧¬q'],['Biimplikasi','p↔q ≡ (p→q)∧(q→p)'],['Komutatif','p∧q ≡ q∧p'],['Asosiatif','(p∨q)∨r ≡ p∨(q∨r)'],['Distributif','p∧(q∨r) ≡ (p∧q)∨(p∧r)'],['Idempoten','p∨p ≡ p'],['Absorpsi','p∨(p∧q) ≡ p']]),
+[['p∨¬p adalah…','Tautologi','Kontradiksi','Kontingensi','Kalimat terbuka','Salah satu dari p atau ¬p pasti benar.'],['¬(p∨q) ekuivalen dengan…','¬p∧¬q','¬p∨¬q','p∧q','¬p∨q','Hukum De Morgan.'],['Negasi “Jika rajin maka lulus” adalah…','Rajin dan tidak lulus','Jika tidak rajin maka tidak lulus','Tidak rajin atau lulus','Jika lulus maka rajin','¬(p→q) ≡ p∧¬q.']]],
+['Konvers, invers, kontraposisi',`<p>Dari implikasi p→q dapat dibentuk:</p>`+tbl(['Nama','Bentuk','Contoh'],[['Implikasi','p→q','Jika hujan, jalan basah'],['Konvers','q→p','Jika jalan basah, hujan'],['Invers','¬p→¬q','Jika tidak hujan, jalan tidak basah'],['Kontraposisi','¬q→¬p','Jika jalan tidak basah, tidak hujan']])+`<p class="ex">p→q ≡ ¬q→¬p, sedangkan konvers ≡ invers.</p>`,
+[['Konvers dari p→q adalah…','q→p','¬p→¬q','¬q→¬p','p→¬q','Konvers menukar posisi.'],['Implikasi selalu ekuivalen dengan…','Kontraposisinya','Konversnya','Inversnya','Negasinya','Tabel kebenarannya identik.'],['Invers dari “Jika x=2 maka x²=4” adalah…','Jika x≠2 maka x²≠4','Jika x²=4 maka x=2','Jika x²≠4 maka x≠2','x=2 dan x²≠4','Invers menegasikan kedua bagian.']]],
+['Kuantor',`<p><b>Kuantor universal</b> ∀x: “untuk setiap x”.<br><b>Kuantor eksistensial</b> ∃x: “ada (sekurangnya satu) x”.</p><p class="ex">∀x∈ℝ, x² ≥ 0 (benar). ∃x∈ℝ, x + 1 = 0 (benar, x = −1).</p><h3>Negasi kuantor</h3><p>¬(∀x P(x)) ≡ ∃x ¬P(x)<br>¬(∃x P(x)) ≡ ∀x ¬P(x)</p><p class="ex">Ingkaran “semua mahasiswa hadir” adalah “ada mahasiswa yang tidak hadir”.</p>`,
+[['Negasi “Semua burung bisa terbang” adalah…','Ada burung yang tidak bisa terbang','Semua burung tidak bisa terbang','Ada burung yang bisa terbang','Tidak ada burung','∀ berubah menjadi ∃ dan predikatnya dinegasikan.'],['Simbol “ada” adalah…','∃','∀','∈','≡','∃ adalah kuantor eksistensial.'],['Pada x∈ℝ, yang bernilai benar adalah…','∃x, x² = 9','∀x, x > 0','∀x, x² = x','∃x, x² < 0','x = 3 memenuhi.']]],
+['Penarikan kesimpulan',`<p>Argumen <b>valid</b> jika kesimpulannya pasti benar ketika semua premis benar.</p>`+tbl(['Aturan','Premis 1','Premis 2','Kesimpulan'],[['Modus ponens','p→q','p','q'],['Modus tollens','p→q','¬q','¬p'],['Silogisme','p→q','q→r','p→r'],['Silogisme disjungtif','p∨q','¬p','q']])+`<p class="ex">Jika belajar maka paham. Ani tidak paham. Jadi, Ani tidak belajar (modus tollens).</p><p><b>Hati-hati:</b> dari p→q dan q <i>tidak</i> boleh disimpulkan p.</p>`,
+[['p→q dan p. Kesimpulannya…','q','¬q','¬p','q→p','Modus ponens.'],['Jika lapar maka makan. Saya tidak makan. Jadi…','Saya tidak lapar','Saya lapar','Saya makan','Tidak ada kesimpulan','Modus tollens.'],['p→q dan q→r menghasilkan…','p→r','r→p','p∧r','¬r','Silogisme.']]]
+];
+let cur=0;const score={};
+function show(i){
+cur=i;const [n,m,qs]=BAB[i];
+[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
+$('bab').innerHTML=`<section><h2>${n}</h2>${m}</section>`;
+const z=$('quiz');let k=0,s=0;
+(function ask(){
+if(k==qs.length){score[i]=s;const t=Object.values(score).reduce((a,b)=>a+b,0);
+z.innerHTML=`<h2>Skor bab: ${s} dari ${qs.length}</h2><p>Total: ${t} benar dari ${Object.keys(score).length*3} soal (${Object.keys(score).length} dari ${BAB.length} bab).</p><button id="re">Ulangi kuis</button> ${i<BAB.length-1?'<button id="nx">Lanjut ke bab berikutnya</button>':''}`;
+$('re').onclick=()=>show(i);if($('nx'))$('nx').onclick=()=>{show(i+1);$('tabs').scrollIntoView()};return}
+const [q,...r]=qs[k],why=r.pop(),right=r[0];
+z.innerHTML=`<h2>Kuis: soal ${k+1} dari ${qs.length}</h2><p>${q}</p><div></div><p aria-live="polite"></p>`;
+const [,,box,fb]=z.children;
+r.sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+b.onclick=()=>{const ok=o==right;if(ok)s++;[...box.children].forEach(c=>{c.disabled=true;if(c.textContent==right)c.classList.add('ok')});if(!ok)b.classList.add('no');
+fb.textContent=(ok?'Benar. ':'Belum tepat. ')+why;const nx=document.createElement('button');nx.textContent=k+1<qs.length?'Soal berikutnya':'Lihat skor';nx.onclick=()=>{k++;ask()};z.append(nx);nx.focus()};box.append(b)});
+})();
+}
+BAB.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>show(i);$('tabs').append(b)});
+
+function parse(t){
+let i=0;const eat=c=>t[i]==c&&++i;
+const bin=(next,ops)=>()=>{let a=next();while(ops[t[i]]){const f=ops[t[i++]],x=a,y=next();a=v=>f(x(v),y(v))}return a};
+const atom=()=>{if(eat('¬')){const a=atom();return v=>!a(v)}if(eat('(')){const a=iff();if(!eat(')'))throw 0;return a}const c=t[i++];if(!'pqr'.includes(c||'-'))throw 0;return v=>v[c]};
+const and=bin(atom,{'∧':(a,b)=>a&&b}),or=bin(and,{'∨':(a,b)=>a||b,'⊕':(a,b)=>a!=b});
+const imp=()=>{const a=or();if(eat('→')){const b=imp();return v=>!a(v)||b(v)}return a};
+const iff=bin(imp,{'↔':(a,b)=>a==b});
+const f=iff();if(i<t.length)throw 0;return f;
+}
+function truth(){
+const t=$('ex').value.replace(/\s/g,'').replace(/~/g,'¬');
+try{const f=parse(t),vs=[...'pqr'].filter(c=>t.includes(c)),res=[];
+const r=[...Array(2**vs.length)].map((_,n)=>{const v={};vs.forEach((c,j)=>v[c]=!(n>>(vs.length-1-j)&1));res.push(f(v));return[...vs.map(c=>B(v[c])),`<b>${B(res[n])}</b>`]});
+const jenis=res.every(x=>x)?'Tautologi':res.some(x=>x)?'Kontingensi':'Kontradiksi';
+$('out').innerHTML=tbl([...vs,t],r)+`<b>${jenis}</b>`;
+}catch{$('out').textContent='Ekspresi belum lengkap. Periksa tanda kurung dan simbolnya.'}
+}
+['p','q','r','¬','∧','∨','⊕','→','↔','(',')','Hapus'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{const e=$('ex');e.value=k=='Hapus'?'':e.value+k;truth()};$('keys').append(b)});
+$('ex').oninput=truth;
+lab();show(0);truth();
+</script>
+</body>
+</html>

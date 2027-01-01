@@ -1,0 +1,236 @@
+<title>Baris dan Deret</title>
+<meta name="claude:search" content="Web belajar interaktif tentang barisan dan deret aritmetika, geometri, tak hingga, notasi sigma, dan penerapannya. Berisi materi, contoh soal dengan pembahasan, simulasi grafik, latihan acak, dan kuis berskor untuk siswa SMA.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* layout: header + tab bab yang menempel, satu kolom materi */
+:root{--bg:#f3f6fb;--card:#fff;--fg:#17223b;--mut:#56627a;--line:#d5deec;--acc:#2348c7;--on:#fff;--soft:#e6ecfb;--hi:#b35400;--ok:#157347;--okbg:#e2f3e9;--no:#b42318;--nobg:#fde8e6;
+--d:'Space Grotesk',system-ui,sans-serif;--t:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#182035;--fg:#e8edf8;--mut:#a3aec6;--line:#2c3856;--acc:#8aa6ff;--on:#0f1524;--soft:#222d4b;--hi:#ffb266;--ok:#6fd49c;--okbg:#153324;--no:#ff9b91;--nobg:#3d1d1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--card:#182035;--fg:#e8edf8;--mut:#a3aec6;--line:#2c3856;--acc:#8aa6ff;--on:#0f1524;--soft:#222d4b;--hi:#ffb266;--ok:#6fd49c;--okbg:#153324;--no:#ff9b91;--nobg:#3d1d1c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--t)}
+.w{max-width:780px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);line-height:1.2;text-wrap:balance}
+h1{font-size:2.4rem;margin:28px 0 4px}h2{font-size:1.6rem;margin:26px 0 8px}h3{font-size:1.15rem;margin:0 0 8px}
+header p{color:var(--mut);margin:0 0 14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .w{display:flex;flex-wrap:wrap;gap:6px;padding-block:8px}
+button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+nav button{font-size:.88rem;padding:4px 10px}
+button[aria-current="true"],button.p{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;min-width:0}
+.f{background:var(--soft);border-radius:8px;padding:10px 14px;margin:8px 0;font:500 1.12rem/1.9 var(--d);overflow-x:auto;white-space:nowrap}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 4px}.fr>span{display:block;padding:0 6px}.fr>span+span{border-top:1.5px solid}
+.seq{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.seq span{border:2px solid var(--acc);border-radius:50%;min-width:44px;height:44px;display:grid;place-items:center;font:700 1rem var(--d);padding:0 4px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.ctl label{display:grid;font-size:.85rem;color:var(--mut)}.ctl input{width:100px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no)}.opt:disabled{cursor:default;color:var(--fg)}
+.fb{margin:8px 0 0;font-size:.95rem}.score{font:700 1.2rem var(--d);color:var(--hi)}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+.foot{display:flex;justify-content:space-between;gap:8px;margin:24px 0 40px}
+</style>
+
+<header class="w"><h1>Baris dan Deret</h1><p>Pelajari materinya, coba simulasinya, lalu uji pemahamanmu lewat kuis.</p></header>
+<nav aria-label="Bab"><div class="w" id="nav"></div></nav>
+<main class="w" id="main">
+
+<section data-id="pola" data-t="1. Pola">
+<h2>Pola bilangan, barisan, dan deret</h2>
+<div class="box"><p><b>Barisan</b> adalah daftar bilangan yang disusun menurut aturan tertentu. Setiap bilangannya disebut <b>suku</b>: U<sub>1</sub>, U<sub>2</sub>, U<sub>3</sub>, …, U<sub>n</sub>.</p>
+<p><b>Deret</b> adalah penjumlahan suku-suku barisan: S<sub>n</sub> = U<sub>1</sub> + U<sub>2</sub> + … + U<sub>n</sub>.</p>
+<div class="seq"><span>3</span><span>7</span><span>11</span><span>15</span><span>19</span></div>
+<p>Barisan di atas bertambah 4. Deretnya: 3 + 7 + 11 + 15 + 19 = 55.</p></div>
+<div class="box"><h3>Pola yang sering muncul</h3><div class="scroll"><table>
+<tr><th>Nama</th><th>Barisan</th><th>U<sub>n</sub></th></tr>
+<tr><td>Ganjil</td><td>1, 3, 5, 7, …</td><td>2n − 1</td></tr>
+<tr><td>Genap</td><td>2, 4, 6, 8, …</td><td>2n</td></tr>
+<tr><td>Persegi</td><td>1, 4, 9, 16, …</td><td>n²</td></tr>
+<tr><td>Persegi panjang</td><td>2, 6, 12, 20, …</td><td>n(n + 1)</td></tr>
+<tr><td>Segitiga</td><td>1, 3, 6, 10, …</td><td>n(n + 1)/2</td></tr>
+<tr><td>Fibonacci</td><td>1, 1, 2, 3, 5, 8, …</td><td>U<sub>n−1</sub> + U<sub>n−2</sub></td></tr></table></div></div>
+<div class="quiz" data-q="pola"></div>
+</section>
+
+<section data-id="aritmetika" data-t="2. Aritmetika">
+<h2>Barisan aritmetika</h2>
+<div class="box"><p>Barisan dengan <b>selisih tetap</b> antara dua suku berurutan. Selisih itu disebut <b>beda (b)</b>, dan suku pertama disebut <b>a</b>.</p>
+<div class="f">b = U<sub>n</sub> − U<sub>n−1</sub></div><div class="f">U<sub>n</sub> = a + (n − 1)b</div>
+<p>Jika b &gt; 0 barisannya naik, jika b &lt; 0 barisannya turun.</p></div>
+<div class="box"><h3>Suku tengah dan sisipan</h3><p>Untuk banyak suku ganjil, suku tengahnya:</p>
+<div class="f">U<sub>t</sub> = <span class="fr"><span>a + U<sub>n</sub></span><span>2</span></span></div>
+<p>Jika di antara setiap dua suku disisipkan k bilangan, beda barunya:</p>
+<div class="f">b′ = <span class="fr"><span>b</span><span>k + 1</span></span></div></div>
+<div class="box"><h3>Contoh 1</h3><p>Tentukan suku ke-20 dari 5, 8, 11, 14, …</p><details><summary>Lihat pembahasan</summary><p>a = 5, b = 3.<br>U<sub>20</sub> = 5 + 19 × 3 = <b>62</b>.</p></details></div>
+<div class="box"><h3>Contoh 2</h3><p>Diketahui U<sub>3</sub> = 11 dan U<sub>8</sub> = 31. Tentukan U<sub>15</sub>.</p><details><summary>Lihat pembahasan</summary><p>a + 2b = 11 dan a + 7b = 31.<br>Kurangkan: 5b = 20, sehingga b = 4 dan a = 3.<br>U<sub>15</sub> = 3 + 14 × 4 = <b>59</b>.</p></details></div>
+<div class="quiz" data-q="aritmetika"></div>
+</section>
+
+<section data-id="deret-aritmetika" data-t="3. Deret aritmetika">
+<h2>Deret aritmetika</h2>
+<div class="box"><p>Jumlah n suku pertama barisan aritmetika:</p>
+<div class="f">S<sub>n</sub> = <span class="fr"><span>n</span><span>2</span></span>(a + U<sub>n</sub>) = <span class="fr"><span>n</span><span>2</span></span>(2a + (n − 1)b)</div>
+<div class="f">U<sub>n</sub> = S<sub>n</sub> − S<sub>n−1</sub></div></div>
+<div class="box"><h3>Dari mana rumusnya?</h3><p>Tulis deret 1 sampai 100 dua kali, sekali maju dan sekali mundur. Setiap pasangan berjumlah 101, dan ada 100 pasangan. Karena deretnya ditulis dua kali, hasilnya dibagi 2: S<sub>100</sub> = 100 × 101 / 2 = 5050.</p></div>
+<div class="box"><h3>Contoh 1</h3><p>Hitung jumlah 15 suku pertama dari 4 + 9 + 14 + …</p><details><summary>Lihat pembahasan</summary><p>a = 4, b = 5.<br>S<sub>15</sub> = 15/2 × (8 + 14 × 5) = 15/2 × 78 = <b>585</b>.</p></details></div>
+<div class="box"><h3>Contoh 2</h3><p>Jika S<sub>n</sub> = 2n² + 3n, tentukan U<sub>10</sub>.</p><details><summary>Lihat pembahasan</summary><p>S<sub>10</sub> = 230 dan S<sub>9</sub> = 189.<br>U<sub>10</sub> = 230 − 189 = <b>41</b>.</p></details></div>
+<div class="quiz" data-q="deretA"></div>
+</section>
+
+<section data-id="geometri" data-t="4. Geometri">
+<h2>Barisan geometri</h2>
+<div class="box"><p>Barisan dengan <b>perbandingan tetap</b> antara dua suku berurutan. Perbandingan itu disebut <b>rasio (r)</b>.</p>
+<div class="f">r = <span class="fr"><span>U<sub>n</sub></span><span>U<sub>n−1</sub></span></span></div><div class="f">U<sub>n</sub> = a · r<sup>n−1</sup></div></div>
+<div class="box"><h3>Suku tengah dan sisipan</h3><p>Untuk banyak suku ganjil dan suku-suku positif:</p><div class="f">U<sub>t</sub> = √(a · U<sub>n</sub>)</div><p>Jika disisipkan k bilangan di antara x dan y:</p><div class="f">r = <sup>k+1</sup>√(y / x)</div></div>
+<div class="box"><h3>Contoh 1</h3><p>Tentukan suku ke-8 dari 3, 6, 12, …</p><details><summary>Lihat pembahasan</summary><p>a = 3, r = 2.<br>U<sub>8</sub> = 3 × 2<sup>7</sup> = <b>384</b>.</p></details></div>
+<div class="box"><h3>Contoh 2</h3><p>U<sub>2</sub> = 6 dan U<sub>5</sub> = 162. Tentukan U<sub>4</sub>.</p><details><summary>Lihat pembahasan</summary><p>r³ = 162 / 6 = 27, jadi r = 3 dan a = 2.<br>U<sub>4</sub> = 2 × 3³ = <b>54</b>.</p></details></div>
+<div class="quiz" data-q="geometri"></div>
+</section>
+
+<section data-id="deret-geometri" data-t="5. Deret geometri">
+<h2>Deret geometri</h2>
+<div class="box"><div class="f">S<sub>n</sub> = <span class="fr"><span>a(r<sup>n</sup> − 1)</span><span>r − 1</span></span> , r &gt; 1</div><div class="f">S<sub>n</sub> = <span class="fr"><span>a(1 − r<sup>n</sup>)</span><span>1 − r</span></span> , r &lt; 1</div><p>Kedua bentuk bernilai sama untuk r ≠ 1. Jika r = 1, maka S<sub>n</sub> = n · a.</p></div>
+<div class="box"><h3>Contoh</h3><p>Hitung 2 + 6 + 18 + … sampai 6 suku.</p><details><summary>Lihat pembahasan</summary><p>a = 2, r = 3.<br>S<sub>6</sub> = 2(3<sup>6</sup> − 1) / (3 − 1) = <b>728</b>.</p></details></div>
+<div class="quiz" data-q="deretG"></div>
+</section>
+
+<section data-id="tak-hingga" data-t="6. Tak hingga">
+<h2>Deret geometri tak hingga</h2>
+<div class="box"><p>Jika <b>−1 &lt; r &lt; 1</b>, suku-sukunya makin mendekati nol sehingga jumlahnya menuju satu nilai (<b>konvergen</b>):</p>
+<div class="f">S<sub>∞</sub> = <span class="fr"><span>a</span><span>1 − r</span></span></div><p>Jika |r| ≥ 1 (dan a ≠ 0), deretnya <b>divergen</b>, yaitu tidak memiliki jumlah berhingga.</p></div>
+<div class="box"><h3>Bola memantul</h3><p>Bola dijatuhkan dari tinggi h dan setiap pantulan mencapai r kali tinggi sebelumnya. Panjang lintasan sampai berhenti:</p>
+<div class="f">L = h · <span class="fr"><span>1 + r</span><span>1 − r</span></span></div>
+<div class="ctl"><label>Tinggi awal (m)<input id="bh" type="number" value="10" min="1" max="100"></label><label>Rasio pantulan: <output id="bro">0,6</output><input id="br" type="range" min="0.1" max="0.9" step="0.05" value="0.6"></label></div>
+<svg id="ball" viewBox="0 0 600 220" role="img" aria-label="Tinggi pantulan bola"></svg><p id="bres" class="score"></p></div>
+<div class="quiz" data-q="takhingga"></div>
+</section>
+
+<section data-id="sigma" data-t="7. Sigma">
+<h2>Notasi sigma</h2>
+<div class="box"><p>Lambang Σ menyingkat penjumlahan. Contoh:</p><div class="f">Σ<sub>k=1</sub><sup>4</sup> (2k + 1) = 3 + 5 + 7 + 9 = 24</div>
+<h3>Sifat-sifat</h3><div class="f">Σ<sub>k=1</sub><sup>n</sup> c = n · c</div><div class="f">Σ c·U<sub>k</sub> = c · Σ U<sub>k</sub></div><div class="f">Σ (U<sub>k</sub> ± V<sub>k</sub>) = Σ U<sub>k</sub> ± Σ V<sub>k</sub></div>
+<h3>Rumus jumlah khusus (k = 1 sampai n)</h3><div class="f">Σ k = n(n+1)/2</div><div class="f">Σ k² = n(n+1)(2n+1)/6</div><div class="f">Σ k³ = (n(n+1)/2)²</div></div>
+<div class="quiz" data-q="sigma"></div>
+</section>
+
+<section data-id="penerapan" data-t="8. Penerapan">
+<h2>Penerapan sehari-hari</h2>
+<div class="box"><div class="scroll"><table><tr><th>Situasi</th><th>Model</th><th>Rumus (setelah n periode)</th></tr>
+<tr><td>Bunga tunggal</td><td>Aritmetika</td><td>M<sub>n</sub> = M(1 + n·i)</td></tr>
+<tr><td>Bunga majemuk</td><td>Geometri</td><td>M<sub>n</sub> = M(1 + i)<sup>n</sup></td></tr>
+<tr><td>Pertumbuhan</td><td>Geometri</td><td>P<sub>n</sub> = P(1 + p)<sup>n</sup></td></tr>
+<tr><td>Peluruhan</td><td>Geometri</td><td>P<sub>n</sub> = P(1 − p)<sup>n</sup></td></tr></table></div></div>
+<div class="box"><h3>Bandingkan bunga tunggal dan majemuk</h3><div class="ctl"><label>Modal (Rp)<input id="m" type="number" value="1000000" step="100000" min="0" style="width:150px"></label><label>Bunga per tahun (%)<input id="i" type="number" value="10" min="0" max="100"></label><label>Lama (tahun)<input id="y" type="number" value="5" min="0" max="50"></label></div><p id="bunga"></p></div>
+<div class="box"><h3>Contoh</h3><p>Produksi pabrik bulan pertama 200 unit dan naik 15 unit tiap bulan. Berapa total produksi setahun?</p><details><summary>Lihat pembahasan</summary><p>S<sub>12</sub> = 12/2 × (400 + 11 × 15) = 6 × 565 = <b>3.390 unit</b>.</p></details></div>
+<div class="quiz" data-q="terapan"></div>
+</section>
+
+<section data-id="simulasi" data-t="Simulasi">
+<h2>Simulasi barisan dan deret</h2>
+<div class="box"><div class="ctl"><label>Jenis<select id="jenis"><option value="a">Aritmetika</option><option value="g">Geometri</option></select></label><label>Suku pertama (a)<input id="sa" type="number" value="2"></label><label><span id="lb">Beda (b)</span><input id="sb" type="number" value="3" step="0.5"></label><label>Banyak suku: <output id="sno">8</output><input id="sn" type="range" min="2" max="15" value="8"></label></div>
+<svg id="chart" viewBox="0 0 600 260" role="img" aria-label="Diagram batang suku-suku"></svg><p id="sres"></p></div>
+<div class="box"><h3>Latihan acak</h3><p id="lq"></p><div class="ctl"><label>Jawabanmu<input id="la" type="number"></label><button class="p" id="lc">Periksa</button><button id="ln">Soal baru</button></div><p id="lf" class="fb" aria-live="polite"></p></div>
+</section>
+
+<section data-id="kuis" data-t="Kuis akhir">
+<h2>Kuis akhir</h2><p>Sepuluh soal campuran. Setiap soal hanya bisa dijawab sekali.</p>
+<div class="quiz" data-q="akhir"></div>
+</section>
+
+<section data-id="rangkuman" data-t="Rangkuman">
+<h2>Rangkuman rumus</h2><div class="box scroll"><table><tr><th></th><th>Aritmetika</th><th>Geometri</th></tr>
+<tr><td>Ciri</td><td>beda tetap</td><td>rasio tetap</td></tr>
+<tr><td>U<sub>n</sub></td><td>a + (n−1)b</td><td>a·r<sup>n−1</sup></td></tr>
+<tr><td>S<sub>n</sub></td><td>n/2 (2a + (n−1)b)</td><td>a(r<sup>n</sup>−1)/(r−1)</td></tr>
+<tr><td>Suku tengah</td><td>(a + U<sub>n</sub>)/2</td><td>√(a·U<sub>n</sub>)</td></tr>
+<tr><td>Tak hingga</td><td>tidak konvergen (kecuali semua suku 0)</td><td>a/(1−r), |r| &lt; 1</td></tr></table></div>
+</section>
+<div class="foot"><button id="prev">← Sebelumnya</button><button id="next" class="p">Berikutnya →</button></div>
+</main>
+<script>
+// [soal, [opsi; opsi pertama benar], pembahasan]
+const Q={
+pola:[["Suku berikutnya dari 1, 4, 9, 16, …",["25","20","24","32"],"Bilangan persegi: 5² = 25."],["Rumus U_n dari 2, 6, 12, 20, …",["n(n+1)","2n","n²+2","4n−2"],"1×2, 2×3, 3×4, 4×5."],["Suku berikutnya dari 1, 1, 2, 3, 5, 8, …",["13","11","12","16"],"5 + 8 = 13."]],
+aritmetika:[["Suku ke-10 dari 2, 7, 12, …",["47","52","42","50"],"2 + 9×5 = 47."],["Beda dari 20, 17, 14, …",["−3","3","−4","17"],"17 − 20 = −3."],["Di antara 4 dan 24 disisipkan 4 bilangan. Bedanya …",["4","5","20","6"],"(24−4)/(4+1) = 4."]],
+deretA:[["Jumlah 20 bilangan asli pertama",["210","200","220","190"],"20×21/2 = 210."],["a = 3, b = 4. Nilai S₁₀ adalah …",["210","200","390","105"],"5×(6+36) = 210."],["S_n = n² + 2n. Nilai U₅ adalah …",["11","35","9","13"],"35 − 24 = 11."]],
+geometri:[["Rasio dari 81, 27, 9, …",["1/3","3","−3","1/9"],"27/81 = 1/3."],["Suku ke-6 dari 5, 10, 20, …",["160","320","80","150"],"5×2⁵ = 160."],["Suku tengah barisan geometri dengan a = 4 dan U_n = 64",["16","34","32","8"],"√(4×64) = 16."]],
+deretG:[["1 + 2 + 4 + … sampai 8 suku =",["255","256","127","511"],"2⁸ − 1 = 255."],["a = 3, r = 2. Nilai S₅ adalah …",["93","96","48","63"],"3×(32−1) = 93."]],
+takhingga:[["8 + 4 + 2 + 1 + … =",["16","15","12","tak hingga"],"8/(1−½) = 16."],["Deret mana yang konvergen?",["9 + 6 + 4 + …","1 + 2 + 4 + …","5 + 5 + 5 + …","2 − 4 + 8 − …"],"Rasionya 2/3, berada di antara −1 dan 1."],["Bola jatuh dari 6 m, rasio pantul 1/2. Panjang lintasannya …",["18 m","12 m","24 m","9 m"],"6×(1,5)/(0,5) = 18."]],
+sigma:[["Σ (k = 1..5) 3k =",["45","15","30","55"],"3×15 = 45."],["Σ (k = 1..4) k² =",["30","16","100","20"],"1+4+9+16 = 30."]],
+terapan:[["Modal Rp1.000.000, bunga majemuk 10% per tahun. Setelah 2 tahun menjadi …",["Rp1.210.000","Rp1.200.000","Rp1.100.000","Rp1.331.000"],"1.000.000 × 1,1² = 1.210.000."],["Bakteri membelah dua tiap 20 menit, mula-mula 50. Setelah 1 jam ada …",["400","150","300","800"],"1 jam = 3 kali membelah: 50×2³ = 400."]],
+akhir:[["U₄ = 14 dan U₇ = 26 (aritmetika). Nilai a adalah …",["2","4","6","−2"],"3b = 12, b = 4, a = 14 − 12 = 2."],["Suku ke-25 dari 100, 97, 94, …",["28","25","31","22"],"100 − 24×3 = 28."],["Jumlah bilangan kelipatan 5 yang kurang dari 100",["950","1050","1000","900"],"5 sampai 95: 19 suku, 19×(5+95)/2 = 950."],["U₁ = 2, U₄ = 54 (geometri). Rasionya …",["3","9","27","2"],"r³ = 27."],["64, 32, 16, … Suku ke-9 adalah …",["1/4","1/2","1/8","4"],"64×(½)⁸ = 1/4."],["4 + 12 + 36 + 108 + 324 =",["484","480","486","364"],"4×(3⁵−1)/2 = 484."],["S∞ = 12 dan a = 4. Nilai r adalah …",["2/3","1/3","3","1/2"],"4/(1−r) = 12."],["Σ (k = 1..10) (2k − 1) =",["100","110","90","19"],"Jumlah 10 bilangan ganjil pertama = 10²."],["Di sebuah gedung, baris pertama 20 kursi dan tiap baris bertambah 2. Total 10 baris adalah …",["290","380","240","300"],"5×(40+18) = 290."],["Harga mesin Rp10 juta menyusut 20% per tahun. Nilainya setelah 2 tahun …",["Rp6,4 juta","Rp6 juta","Rp8 juta","Rp7,2 juta"],"10 × 0,8² = 6,4 juta."]]
+};
+const $=id=>document.getElementById(id),fmt=x=>Number(x.toFixed(4)).toLocaleString('id-ID');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+document.querySelectorAll('.quiz').forEach(box=>{
+ const list=Q[box.dataset.q];
+ (function build(){
+  box.replaceChildren();let done=0,right=0;
+  const head=el('h3',null,'Kuis ('+list.length+' soal)');box.append(head);
+  const sc=el('p','score');sc.setAttribute('aria-live','polite');
+  list.forEach(([q,o,why],n)=>{
+   const card=el('div','box');card.append(el('p',null,(n+1)+'. '+q));
+   const order=o.map((_,i)=>i).sort(()=>Math.random()-.5),fb=el('p','fb');
+   const btns=order.map(i=>{const b=el('button','opt',o[i]);b.onclick=()=>{
+     btns.forEach((x,j)=>{x.disabled=true;if(order[j]===0){x.classList.add('ok');x.textContent+=' ✓'}});
+     if(i===0)right++;else{b.classList.add('no');b.textContent+=' ✗'}
+     fb.textContent=(i===0?'Benar. ':'Belum tepat. ')+why;done++;
+     sc.textContent=done===list.length?'Skor: '+Math.round(right/done*100)+' ('+right+' dari '+done+' benar)':'Benar '+right+' dari '+done+' dijawab'};
+    card.append(b);return b});
+   card.append(fb);box.append(card)});
+  const again=el('button',null,'Ulangi kuis');again.onclick=build;box.append(sc,again);
+ })();
+});
+
+const secs=[...document.querySelectorAll('section')];let cur=0;
+const tabs=secs.map((s,i)=>{const b=el('button',null,s.dataset.t);b.onclick=()=>go(i,true);$('nav').append(b);return b});
+function go(i,push){cur=i;secs.forEach((s,j)=>{s.hidden=j!==i;tabs[j].setAttribute('aria-current',j===i)});
+ $('prev').disabled=i===0;$('next').disabled=i===secs.length-1;
+ if(push){try{location.hash=secs[i].dataset.id}catch(e){}$('main').scrollIntoView()}}
+const fromHash=()=>Math.max(0,secs.findIndex(s=>'#'+s.dataset.id===location.hash));
+$('prev').onclick=()=>go(cur-1,true);$('next').onclick=()=>go(cur+1,true);
+addEventListener('hashchange',()=>go(fromHash()));go(fromHash());
+
+function bars(svg,v,H){
+ const max=Math.max(0,...v),min=Math.min(0,...v),span=max-min||1,top=20,h=H-40,w=580/v.length;
+ const y=x=>top+(max-x)/span*h;
+ svg.innerHTML=v.map((x,i)=>`<rect x="${10+i*w+3}" y="${Math.min(y(x),y(0))}" width="${w-6}" height="${Math.abs(y(x)-y(0))}" rx="3" style="fill:var(--acc)"/><text x="${10+i*w+w/2}" y="${x<0?y(x)+13:y(x)-5}" text-anchor="middle">${Math.abs(x)>=10000?x.toExponential(0):Number(x.toFixed(1))}</text>`).join('')+`<line x1="10" x2="590" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--mut)"/>`;
+}
+function sim(){
+ const g=$('jenis').value==='g',a=+$('sa').value,d=+$('sb').value,n=+$('sn').value;
+ $('lb').textContent=g?'Rasio (r)':'Beda (b)';$('sno').textContent=n;
+ const v=Array.from({length:n},(_,i)=>g?a*d**i:a+i*d),S=v.reduce((p,q)=>p+q,0);
+ bars($('chart'),v,260);
+ let t='Barisan: '+v.map(fmt).join('; ')+'. U'+n+' = '+fmt(v[n-1])+', S'+n+' = '+fmt(S)+'.';
+ if(g)t+=Math.abs(d)<1?' Konvergen, S∞ = '+fmt(a/(1-d))+'.':' Tidak konvergen bila diteruskan tanpa batas (jika a ≠ 0).';
+ $('sres').textContent=t;
+}
+['jenis','sa','sb','sn'].forEach(i=>$(i).addEventListener('input',sim));
+$('jenis').addEventListener('change',()=>{$('sb').value=$('jenis').value==='g'?2:3;sim()});sim();
+
+function ball(){
+ const h=Math.max(0,+$('bh').value),r=+$('br').value;$('bro').textContent=fmt(r);
+ bars($('ball'),Array.from({length:10},(_,i)=>h*r**i),220);
+ $('bres').textContent='Panjang lintasan total = '+fmt(h*(1+r)/(1-r))+' m';
+}
+$('bh').oninput=$('br').oninput=ball;ball();
+
+function bunga(){
+ const m=+$('m').value,i=+$('i').value/100,n=+$('y').value,rp=x=>'Rp'+Math.round(x).toLocaleString('id-ID');
+ $('bunga').textContent='Bunga tunggal: '+rp(m*(1+n*i))+'. Bunga majemuk: '+rp(m*(1+i)**n)+'.';
+}
+['m','i','y'].forEach(k=>$(k).oninput=bunga);bunga();
+
+let ans;
+function soal(){
+ const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),k=R(0,3),a=R(2,9),b=R(2,7),r=R(2,3),n=k<2?R(8,20):R(4,7);
+ const t=[['aritmetika',`beda ${b}`,`U${n}`,a+(n-1)*b],['aritmetika',`beda ${b}`,`S${n}`,n*(2*a+(n-1)*b)/2],['geometri',`rasio ${r}`,`U${n}`,a*r**(n-1)],['geometri',`rasio ${r}`,`S${n}`,a*(r**n-1)/(r-1)]][k];
+ ans=t[3];$('lq').textContent=`Barisan ${t[0]} dengan suku pertama ${a} dan ${t[1]}. Berapa ${t[2]}?`;$('la').value='';$('lf').textContent='';
+}
+$('lc').onclick=()=>{$('lf').textContent=$('la').value===''?'Isi jawaban dulu.':+$('la').value===ans?'Benar!':'Belum tepat. Jawabannya '+fmt(ans)+'.'};
+$('ln').onclick=soal;soal();
+</script>

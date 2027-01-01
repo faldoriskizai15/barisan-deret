@@ -1,0 +1,134 @@
+<title>Trigonometri dan Koordinat</title>
+<meta name="claude:search" content="Web belajar interaktif trigonometri dan sistem koordinat untuk siswa SMA: Kartesius, polar, lingkaran satuan, sudut berelasi, aturan sinus dan cosinus, grafik fungsi. Ada simulasi, contoh soal, dan kuis berskor.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* layout: header + tab bab yang menempel, satu kolom materi */
+:root{--bg:#f3f6fb;--card:#fff;--fg:#17223b;--mut:#56627a;--line:#d5deec;--acc:#2348c7;--on:#fff;--soft:#e6ecfb;--hi:#b35400;--ok:#157347;--okbg:#e2f3e9;--no:#b42318;--nobg:#fde8e6;
+--d:'Space Grotesk',system-ui,sans-serif;--t:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#182035;--fg:#e8edf8;--mut:#a3aec6;--line:#2c3856;--acc:#8aa6ff;--on:#0f1524;--soft:#222d4b;--hi:#ffb266;--ok:#6fd49c;--okbg:#153324;--no:#ff9b91;--nobg:#3d1d1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--card:#182035;--fg:#e8edf8;--mut:#a3aec6;--line:#2c3856;--acc:#8aa6ff;--on:#0f1524;--soft:#222d4b;--hi:#ffb266;--ok:#6fd49c;--okbg:#153324;--no:#ff9b91;--nobg:#3d1d1c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--t)}
+.w{max-width:780px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);line-height:1.2;text-wrap:balance}
+h1{font-size:2.4rem;margin:28px 0 4px}h2{font-size:1.6rem;margin:26px 0 8px}h3{font-size:1.15rem;margin:0 0 8px}
+header p{color:var(--mut);margin:0 0 14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .w{display:flex;flex-wrap:wrap;gap:6px;padding-block:8px}
+button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+nav button{font-size:.88rem;padding:4px 10px}
+button[aria-current="true"],button.p{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;min-width:0}
+.f{background:var(--soft);border-radius:8px;padding:10px 14px;margin:8px 0;font:500 1.12rem/1.9 var(--d);overflow-x:auto;white-space:nowrap}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 4px}.fr>span{display:block;padding:0 6px}.fr>span+span{border-top:1.5px solid}
+.seq{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.seq span{border:2px solid var(--acc);border-radius:50%;min-width:44px;height:44px;display:grid;place-items:center;font:700 1rem var(--d);padding:0 4px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.ctl label{display:grid;font-size:.85rem;color:var(--mut)}.ctl input{width:100px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no)}.opt:disabled{cursor:default;color:var(--fg)}
+.fb{margin:8px 0 0;font-size:.95rem}.score{font:700 1.2rem var(--d);color:var(--hi)}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+.foot{display:flex;justify-content:space-between;gap:8px;margin:24px 0 40px}
+svg.sq{max-width:420px;margin:10px auto;touch-action:manipulation}.gr{stroke:var(--line)}.ax{stroke:var(--mut)}
+</style>
+<header class="w"><h1>Trigonometri dan Koordinat</h1><p>Pelajari materinya, mainkan simulasinya, lalu uji pemahamanmu lewat kuis.</p></header>
+<nav aria-label="Bab"><div class="w" id="nav"></div></nav>
+<main class="w" id="main">
+<section data-id="kartesius" data-t="1. Kartesius"><h2>Sistem koordinat Kartesius</h2><div class="box"><p>Dua garis bilangan yang saling tegak lurus, sumbu x (mendatar) dan sumbu y (tegak), berpotongan di titik asal O(0, 0). Titik ditulis P(x, y): x disebut <b>absis</b>, y disebut <b>ordinat</b>.</p><div class="scroll"><table><tr><th>Kuadran</th><th>x</th><th>y</th></tr><tr><td>I</td><td>+</td><td>+</td></tr><tr><td>II</td><td>−</td><td>+</td></tr><tr><td>III</td><td>−</td><td>−</td></tr><tr><td>IV</td><td>+</td><td>−</td></tr></table></div></div><div class="box"><h3>Rumus penting</h3><p>Jarak dua titik A(x₁, y₁) dan B(x₂, y₂):</p><div class="f">d = √((x₂−x₁)² + (y₂−y₁)²)</div><p>Titik tengah:</p><div class="f">M = ( (x₁+x₂)/2 , (y₁+y₂)/2 )</div><p>Gradien (kemiringan), dengan x₁ ≠ x₂:</p><div class="f">m = <span class="fr"><span>y₂ − y₁</span><span>x₂ − x₁</span></span> = tan α</div><p>α adalah sudut garis terhadap sumbu x positif. Persamaan garis: y − y₁ = m(x − x₁).</p></div><div class="box"><h3>Coba sendiri</h3><p>Ketuk bidang untuk memindahkan titik A dan B bergantian.</p><svg class="sq" id="plane" viewBox="-11 -11 22 22" role="img" aria-label="Bidang Kartesius dengan titik A dan B"></svg><div class="ctl"><label>x A<input id="x1" type="number" value="-3" ></label><label>y A<input id="y1" type="number" value="-2" ></label><label>x B<input id="x2" type="number" value="3" ></label><label>y B<input id="y2" type="number" value="6" ></label></div><p id="pinfo" aria-live="polite"></p></div><div class="box"><h3>Contoh 1</h3><p>Tentukan jarak A(2, −1) dan B(7, 11).</p><details><summary>Lihat pembahasan</summary><p>d = √(5² + 12²) = <b>13</b>.</p></details></div><div class="quiz" data-q="kartesius"></div></section>
+<section data-id="sudut" data-t="2. Sudut"><h2>Sudut dan satuannya</h2><div class="box"><p>Sudut positif diputar berlawanan arah jarum jam dari sumbu x positif. Satu putaran = 360° = 2π radian.</p><div class="f">π rad = 180°</div><div class="f">derajat → radian: × π/180</div><div class="f">radian → derajat: × 180/π</div><p>Panjang busur s = rθ dan luas juring L = ½r²θ, dengan θ dalam radian.</p></div><div class="box"><h3>Konversi cepat</h3><div class="ctl"><label>Derajat<input id="deg" type="number" value="60" ></label></div><p id="rad" class="score"></p></div><div class="quiz" data-q="sudut"></div></section>
+<section data-id="perbandingan" data-t="3. Perbandingan"><h2>Perbandingan trigonometri</h2><div class="box"><p>Pada segitiga siku-siku, terhadap sudut θ: <b>de</b> = sisi depan, <b>sa</b> = sisi samping, <b>mi</b> = sisi miring.</p><svg class="sq" viewBox="0 0 240 150" role="img" aria-label="Segitiga siku-siku"><path d="M20 125H200V25Z" style="fill:var(--soft);stroke:var(--acc);stroke-width:2"/><path d="M188 125v-12h12" style="fill:none;stroke:var(--acc)"/><text x="46" y="119">θ</text><text x="110" y="142">samping</text><text x="205" y="80">depan</text><text x="80" y="66">miring</text></svg><div class="scroll"><table><tr><th>Fungsi</th><th>Nilai</th><th>Kebalikan</th></tr><tr><td>sin θ</td><td>de/mi</td><td>csc θ = mi/de</td></tr><tr><td>cos θ</td><td>sa/mi</td><td>sec θ = mi/sa</td></tr><tr><td>tan θ</td><td>de/sa</td><td>cot θ = sa/de</td></tr></table></div><p>Teorema Pythagoras: mi² = de² + sa².</p></div><div class="box"><h3>Contoh </h3><p>Segitiga siku-siku memiliki de = 7 dan mi = 25. Tentukan cos θ dan tan θ.</p><details><summary>Lihat pembahasan</summary><p>sa = √(625 − 49) = 24, jadi cos θ = <b>24/25</b> dan tan θ = <b>7/24</b>.</p></details></div><div class="quiz" data-q="perbandingan"></div></section>
+<section data-id="istimewa" data-t="4. Istimewa"><h2>Sudut istimewa</h2><div class="box"><div class="scroll"><table><tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr><tr><td>sin</td><td>0</td><td>½</td><td>½√2</td><td>½√3</td><td>1</td></tr><tr><td>cos</td><td>1</td><td>½√3</td><td>½√2</td><td>½</td><td>0</td></tr><tr><td>tan</td><td>0</td><td>⅓√3</td><td>1</td><td>√3</td><td>tak terdefinisi</td></tr></table></div><p>Cara mengingat baris sin: ½√0, ½√1, ½√2, ½√3, ½√4. Baris cos adalah urutan sebaliknya.</p></div><div class="box"><h3>Contoh </h3><p>Hitung sin 60° · cos 30° + tan² 45°.</p><details><summary>Lihat pembahasan</summary><p>¾ + 1 = <b>7/4</b>.</p></details></div><div class="quiz" data-q="istimewa"></div></section>
+<section data-id="lingkaran" data-t="5. Lingkaran satuan"><h2>Lingkaran satuan dan sudut berelasi</h2><div class="box"><p>Pada lingkaran berjari-jari 1, titik di sudut θ adalah (cos θ, sin θ), dan tan θ = y/x.</p><div class="ctl"><label>Sudut θ: <output id="udo"></output><input id="ud" type="range" min="0" max="360" step="1" value="30"></label></div><svg class="sq" id="unit" viewBox="-1.4 -1.4 2.8 2.8" role="img" aria-label="Lingkaran satuan"></svg><p id="uinfo" class="score"></p></div><div class="box"><h3>Tanda tiap kuadran</h3><div class="scroll"><table><tr><th>Kuadran</th><th>Yang positif</th></tr><tr><td>I (0°–90°)</td><td>semua</td></tr><tr><td>II (90°–180°)</td><td>sin</td></tr><tr><td>III (180°–270°)</td><td>tan</td></tr><tr><td>IV (270°–360°)</td><td>cos</td></tr></table></div></div><div class="box"><h3>Sudut berelasi (α lancip)</h3><div class="scroll"><table><tr><th>Sudut</th><th>sin</th><th>cos</th><th>tan</th></tr><tr><td>90° − α</td><td>cos α</td><td>sin α</td><td>cot α</td></tr><tr><td>180° − α</td><td>sin α</td><td>−cos α</td><td>−tan α</td></tr><tr><td>180° + α</td><td>−sin α</td><td>−cos α</td><td>tan α</td></tr><tr><td>360° − α</td><td>−sin α</td><td>cos α</td><td>−tan α</td></tr><tr><td>−α</td><td>−sin α</td><td>cos α</td><td>−tan α</td></tr></table></div></div><div class="box"><h3>Contoh </h3><p>Tentukan cos 120°.</p><details><summary>Lihat pembahasan</summary><p>cos(180° − 60°) = −cos 60° = <b>−½</b>.</p></details></div><div class="quiz" data-q="relasi"></div></section>
+<section data-id="polar" data-t="6. Polar"><h2>Koordinat polar</h2><div class="box"><p>Titik juga dapat ditulis P(r, θ): r jarak dari O, θ sudut dari sumbu x positif.</p><div class="f">x = r cos θ , y = r sin θ</div><div class="f">r = √(x² + y²) , tan θ = y/x</div><p>Saat mencari θ, perhatikan kuadran titiknya.</p></div><div class="box"><h3>Pengubah polar ke Kartesius</h3><div class="ctl"><label>r<input id="pr" type="number" value="5" min="0"></label><label>θ (derajat)<input id="pt" type="number" value="53" ></label></div><p id="pol" class="score"></p></div><div class="box"><h3>Contoh </h3><p>Ubah (−3, 3) ke koordinat polar.</p><details><summary>Lihat pembahasan</summary><p>r = 3√2. Titik di kuadran II dan tan θ = −1, jadi θ = 135°. Hasil: <b>(3√2, 135°)</b>.</p></details></div><div class="quiz" data-q="polar"></div></section>
+<section data-id="identitas" data-t="7. Identitas"><h2>Identitas trigonometri</h2><div class="box"><h3>Identitas dasar</h3><div class="f">tan θ = sin θ / cos θ</div><div class="f">sin²θ + cos²θ = 1</div><div class="f">1 + tan²θ = sec²θ</div><div class="f">1 + cot²θ = csc²θ</div></div><div class="box"><h3>Jumlah sudut dan sudut rangkap (pengayaan)</h3><div class="f">sin(a ± b) = sin a cos b ± cos a sin b</div><div class="f">cos(a ± b) = cos a cos b ∓ sin a sin b</div><div class="f">sin 2a = 2 sin a cos a</div><div class="f">cos 2a = cos²a − sin²a</div></div><div class="box"><h3>Contoh </h3><p>Sederhanakan (1 − cos²x) / (sin x · cos x).</p><details><summary>Lihat pembahasan</summary><p>sin²x / (sin x cos x) = <b>tan x</b>.</p></details></div><div class="quiz" data-q="identitas"></div></section>
+<section data-id="segitiga" data-t="8. Segitiga"><h2>Aturan sinus, cosinus, dan luas</h2><div class="box"><p>Sisi a, b, c berhadapan dengan sudut A, B, C.</p><div class="f">a/sin A = b/sin B = c/sin C</div><div class="f">c² = a² + b² − 2ab cos C</div><div class="f">Luas = ½ ab sin C</div></div><div class="box"><h3>Kalkulator segitiga</h3><div class="ctl"><label>Sisi a<input id="ta" type="number" value="6" min="0.1"></label><label>Sisi b<input id="tb" type="number" value="8" min="0.1"></label><label>Sudut C (°)<input id="tc" type="number" value="60" min="1" max="179"></label></div><p id="tri" class="score"></p></div><div class="quiz" data-q="segitiga"></div></section>
+<section data-id="grafik" data-t="9. Grafik"><h2>Grafik fungsi trigonometri</h2><div class="box"><div class="f">y = A sin(Bx + C) + D</div><p>Amplitudo |A|, periode 360°/|B|, geser mendatar −C/B, geser tegak D. Untuk tan, periodenya 180°/|B|.</p><div class="ctl"><label>Fungsi<select id="fn"><option value="sin">sin</option><option value="cos">cos</option></select></label><label>A: <output id="Ao"></output><input id="A" type="range" min="-3" max="3" step="0.5" value="1"></label><label>B: <output id="Bo"></output><input id="B" type="range" min="0.5" max="4" step="0.5" value="1"></label><label>C (°): <output id="Co"></output><input id="C" type="range" min="-180" max="180" step="15" value="0"></label><label>D: <output id="Do"></output><input id="D" type="range" min="-2" max="2" step="0.5" value="0"></label></div><svg id="wave" viewBox="0 -110 720 220" role="img" aria-label="Grafik fungsi"></svg><p id="winfo"></p></div><div class="quiz" data-q="grafik"></div></section>
+<section data-id="penerapan" data-t="10. Penerapan"><h2>Penerapan</h2><div class="box"><p><b>Sudut elevasi</b> diukur ke atas dari garis mendatar, <b>sudut depresi</b> ke bawah. <b>Jurusan tiga angka</b> diukur searah jarum jam dari arah utara, misalnya 090° berarti timur.</p></div><div class="box"><h3>Ukur tinggi gedung</h3><div class="ctl"><label>Jarak (m)<input id="jr" type="number" value="30" min="0"></label><label>Sudut elevasi (°)<input id="el" type="number" value="40" min="0" max="89"></label><label>Tinggi mata (m)<input id="tm" type="number" value="1.6" min="0" step="0.1"></label></div><p id="tinggi" class="score"></p></div><div class="quiz" data-q="terapan"></div></section>
+<section data-id="kuis" data-t="Kuis akhir"><h2>Kuis akhir</h2><p>Sepuluh soal campuran. Setiap soal hanya bisa dijawab sekali.</p><div class="quiz" data-q="akhir"></div></section>
+<section data-id="rangkuman" data-t="Rangkuman"><h2>Rangkuman</h2><div class="box"><div class="scroll"><table><tr><th>Topik</th><th>Inti</th></tr><tr><td>Jarak</td><td>√(Δx² + Δy²)</td></tr><tr><td>Gradien</td><td>Δy/Δx = tan α</td></tr><tr><td>Polar</td><td>x = r cos θ, y = r sin θ</td></tr><tr><td>Radian</td><td>180° = π</td></tr><tr><td>Dasar</td><td>sin = de/mi, cos = sa/mi, tan = de/sa</td></tr><tr><td>Pythagoras</td><td>sin² + cos² = 1</td></tr><tr><td>Segitiga</td><td>aturan sinus, cosinus, ½ab sin C</td></tr><tr><td>Periode</td><td>sin, cos: 360°; tan: 180°</td></tr></table></div></div></section>
+<div class="foot"><button id="prev">← Sebelumnya</button><button id="next" class="p">Berikutnya →</button></div></main>
+<script>
+const Q={
+kartesius:[["Titik (−3, 4) berada di kuadran …",["II","I","III","IV"],"x negatif dan y positif."],["Jarak (1, 2) ke (4, 6) adalah …",["5","7","25","√7"],"√(9+16) = 5."],["Titik tengah (2, 8) dan (6, −2) adalah …",["(4, 3)","(8, 6)","(2, −5)","(4, 5)"],"Rata-rata x dan rata-rata y."]],
+sudut:[["135° = … radian",["3π/4","2π/3","5π/6","π/4"],"135 × π/180 = 3π/4."],["5π/6 radian = …",["150°","120°","135°","300°"],"5 × 180/6 = 150."]],
+perbandingan:[["de = 3 dan sa = 4. Nilai sin θ adalah …",["3/5","3/4","4/5","5/3"],"mi = 5."],["cos A = 5/13 (A lancip). tan A = …",["12/5","5/12","12/13","13/5"],"de = 12."]],
+istimewa:[["sin 30° + cos 60° =",["1","½","√3","0"],"½ + ½."],["tan 45° · sin 60° =",["½√3","½","√3","½√2"],"1 × ½√3."]],
+relasi:[["sin 150° =",["½","−½","½√3","−½√3"],"Sama dengan sin 30°."],["cos 210° =",["−½√3","½√3","−½","½"],"−cos 30°."],["tan 315° =",["−1","1","0","−√3"],"−tan 45°."]],
+polar:[["(4, 60°) dalam Kartesius adalah …",["(2, 2√3)","(2√3, 2)","(4, 4√3)","(2, 2)"],"x = 4 cos 60°, y = 4 sin 60°."],["(−1, √3) dalam polar adalah …",["(2, 120°)","(2, 60°)","(4, 120°)","(2, 150°)"],"r = 2, kuadran II."]],
+identitas:[["sin θ = 0,6 (θ lancip). cos θ = …",["0,8","0,4","0,64","0,36"],"√(1 − 0,36)."],["1 + tan²θ =",["sec²θ","csc²θ","cot²θ","1"],"Identitas Pythagoras."]],
+segitiga:[["A = 30°, B = 45°, a = 6. Panjang b = …",["6√2","3√2","6√3","12"],"b = 6 sin 45° / sin 30°."],["a = 3, b = 5, C = 60°. c = …",["√19","√34","7","4"],"9 + 25 − 15 = 19."],["Sisi 6 dan 8 mengapit sudut 30°. Luasnya …",["12","24","48","12√3"],"½·6·8·½."]],
+grafik:[["Periode y = 3 sin 2x adalah …",["180°","360°","720°","120°"],"360°/2."],["Nilai maksimum y = 2 cos x + 1 adalah …",["3","2","1","−1"],"2·1 + 1."]],
+terapan:[["Jarak 20 m dari menara, elevasi 45°, tinggi mata 1,5 m. Tinggi menara …",["21,5 m","20 m","18,5 m","30 m"],"20·tan 45° + 1,5."],["Tangga 10 m membentuk sudut 60° dengan lantai. Tinggi yang dicapai …",["5√3 m","5 m","10√3 m","5√2 m"],"10 sin 60°."]],
+akhir:[["Jarak (−2, 1) ke (4, 9) adalah …",["10","14","8","100"],"√(36+64)."],["Gradien garis melalui (1, 3) dan (5, 11) …",["2","½","4","−2"],"8/4."],["2π/3 radian =",["120°","60°","150°","240°"],"2×180/3."],["sin α = 8/17 (lancip). cos α = …",["15/17","8/15","17/15","9/17"],"√(289−64) = 15."],["cos 300° =",["½","−½","½√3","−½√3"],"cos(360°−60°)."],["sin θ positif dan cos θ negatif di kuadran …",["II","I","III","IV"],"Hanya sin yang positif."],["(6, 210°) dalam Kartesius …",["(−3√3, −3)","(−3, −3√3)","(3√3, 3)","(−3√3, 3)"],"x = 6 cos 210°, y = 6 sin 210°."],["a = 5, b = 8, C = 60°. c = …",["7","√89","9","√129"],"25+64−40 = 49."],["Periode y = cos(x/2) …",["720°","180°","360°","90°"],"360°/½."],["Pohon 12 m, bayangan 12√3 m. Sudut elevasi matahari …",["30°","45°","60°","15°"],"tan θ = 1/√3."]]
+};
+const $=id=>document.getElementById(id),fmt=x=>(Number(x.toFixed(4))||0).toLocaleString('id-ID');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+document.querySelectorAll('.quiz').forEach(box=>{
+ const list=Q[box.dataset.q];
+ (function build(){
+  box.replaceChildren();let done=0,right=0;
+  const head=el('h3',null,'Kuis ('+list.length+' soal)');box.append(head);
+  const sc=el('p','score');sc.setAttribute('aria-live','polite');
+  list.forEach(([q,o,why],n)=>{
+   const card=el('div','box');card.append(el('p',null,(n+1)+'. '+q));
+   const order=o.map((_,i)=>i).sort(()=>Math.random()-.5),fb=el('p','fb');
+   const btns=order.map(i=>{const b=el('button','opt',o[i]);b.onclick=()=>{
+     btns.forEach((x,j)=>{x.disabled=true;if(order[j]===0){x.classList.add('ok');x.textContent+=' ✓'}});
+     if(i===0)right++;else{b.classList.add('no');b.textContent+=' ✗'}
+     fb.textContent=(i===0?'Benar. ':'Belum tepat. ')+why;done++;
+     sc.textContent=done===list.length?'Skor: '+Math.round(right/done*100)+' ('+right+' dari '+done+' benar)':'Benar '+right+' dari '+done+' dijawab'};
+    card.append(b);return b});
+   card.append(fb);box.append(card)});
+  const again=el('button',null,'Ulangi kuis');again.onclick=build;box.append(sc,again);
+ })();
+});
+
+const secs=[...document.querySelectorAll('section')];let cur=0;
+const tabs=secs.map((s,i)=>{const b=el('button',null,s.dataset.t);b.onclick=()=>go(i,true);$('nav').append(b);return b});
+function go(i,push){cur=i;secs.forEach((s,j)=>{s.hidden=j!==i;tabs[j].setAttribute('aria-current',j===i)});
+ $('prev').disabled=i===0;$('next').disabled=i===secs.length-1;
+ if(push){try{location.hash=secs[i].dataset.id}catch(e){}$('main').scrollIntoView()}}
+const fromHash=()=>Math.max(0,secs.findIndex(s=>'#'+s.dataset.id===location.hash));
+$('prev').onclick=()=>go(cur-1,true);$('next').onclick=()=>go(cur+1,true);
+addEventListener('hashchange',()=>go(fromHash()));go(fromHash());
+
+
+const R=Math.PI/180,val=i=>+$(i).value;
+const grid=()=>{let s='';for(let k=-10;k<=10;k++)s+=`<path class="${k?'gr':'ax'}" d="M${k} -10V10M-10 ${k}H10" stroke-width="${k?.05:.12}" fill="none"/>`;return s+'<text x="10" y="-.4" style="font-size:.9px">x</text><text x=".4" y="-9.6" style="font-size:.9px">y</text>'};
+function plane(){
+ const a=val('x1'),b=val('y1'),c=val('x2'),d=val('y2'),dx=c-a,dy=d-b,r=Math.hypot(c,d),t=(Math.atan2(d,c)/R+360)%360;
+ const pt=(x,y,n)=>`<circle cx="${x}" cy="${-y}" r=".35" style="fill:var(--hi)"/><text x="${x+.4}" y="${-y-.4}" style="font-size:1px;fill:var(--fg)">${n}</text>`;
+ $('plane').innerHTML=grid()+`<line x1="${a}" y1="${-b}" x2="${c}" y2="${-d}" style="stroke:var(--acc);stroke-width:.2"/>`+pt(a,b,'A')+pt(c,d,'B');
+ $('pinfo').textContent=`Jarak AB = ${fmt(Math.hypot(dx,dy))}. Titik tengah (${fmt((a+c)/2)}; ${fmt((b+d)/2)}). Gradien = ${dx?fmt(dy/dx):'tak terdefinisi'}. Polar B: r = ${fmt(r)}${r?', θ = '+fmt(t)+'°':''}.`;
+}
+let turn=0;
+$('plane').addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plane').getScreenCTM().inverse()),c=v=>Math.max(-10,Math.min(10,Math.round(v)))||0,n=turn+1;$('x'+n).value=c(p.x);$('y'+n).value=c(-p.y);turn=1-turn;plane()});
+['x1','y1','x2','y2'].forEach(i=>$(i).oninput=plane);plane();
+function rad(){const d=val('deg');$('rad').textContent=`${fmt(d)}° = ${fmt(d/180)}π rad ≈ ${fmt(d*R)} rad`}
+$('deg').oninput=rad;rad();
+function unit(){
+ const d=val('ud'),x=Math.cos(d*R),y=Math.sin(d*R);$('udo').textContent=d+'°';
+ $('unit').innerHTML=`<path d="M-1.3 0H1.3M0 -1.3V1.3" class="ax" stroke-width=".01"/><circle r="1" fill="none" class="ax" stroke-width=".012"/><line x2="${x}" y2="${-y}" style="stroke:var(--fg);stroke-width:.025"/><line x2="${x}" style="stroke:var(--acc);stroke-width:.045"/><line x1="${x}" x2="${x}" y2="${-y}" style="stroke:var(--hi);stroke-width:.045"/><circle cx="${x}" cy="${-y}" r=".05" style="fill:var(--hi)"/>`;
+ $('uinfo').textContent=`cos = ${fmt(x)} | sin = ${fmt(y)} | tan = ${d%180===90?'tak terdefinisi':fmt(y/x)}`;
+}
+$('ud').oninput=unit;unit();
+function polar(){const r=val('pr'),t=val('pt')*R;$('pol').textContent=`x = ${fmt(r*Math.cos(t))}, y = ${fmt(r*Math.sin(t))}`}
+$('pr').oninput=$('pt').oninput=polar;polar();
+function tri(){const a=val('ta'),b=val('tb'),C=val('tc');$('tri').textContent=a>0&&b>0&&C>0&&C<180?`c = ${fmt(Math.sqrt(a*a+b*b-2*a*b*Math.cos(C*R)))}, luas = ${fmt(a*b*Math.sin(C*R)/2)}`:'Isi sisi positif dan sudut antara 0° dan 180°.'}
+['ta','tb','tc'].forEach(i=>$(i).oninput=tri);tri();
+function wave(){
+ const A=val('A'),B=val('B'),C=val('C'),D=val('D'),fn=$('fn').value;['A','B','C','D'].forEach(k=>$(k+'o').textContent=fmt(val(k)));
+ let p='';for(let x=0;x<=720;x+=3)p+=(x?'L':'M')+x+' '+(-20*(A*Math[fn]((B*x+C)*R)+D));
+ let g='';for(let k=-5;k<=5;k++)g+=`<path class="${k?'gr':'ax'}" d="M0 ${k*20}H720"/>`;
+ for(let x=0;x<=720;x+=90)g+=`<path class="gr" d="M${x} -100V100"/><text x="${Math.min(x+2,696)}" y="108">${x}°</text>`;
+ $('wave').innerHTML=g+`<path d="${p}" fill="none" style="stroke:var(--acc);stroke-width:3"/>`;
+ $('winfo').textContent=`Amplitudo ${fmt(Math.abs(A))}, periode ${fmt(360/B)}°, maksimum ${fmt(D+Math.abs(A))}, minimum ${fmt(D-Math.abs(A))}.`;
+}
+['fn','A','B','C','D'].forEach(i=>$(i).addEventListener('input',wave));wave();
+function tinggi(){const e=val('el');$('tinggi').textContent=e>=0&&e<90?`Tinggi gedung ≈ ${fmt(val('jr')*Math.tan(e*R)+val('tm'))} m`:'Sudut harus 0° sampai 89°.'}
+['jr','el','tm'].forEach(i=>$(i).oninput=tinggi);tinggi();
+</script>
